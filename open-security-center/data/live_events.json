@@ -1,1 +1,61 @@
-[]
+[
+  {
+    "title": "Ransomware phishing campaign targeting IT services in India",
+    "summary": "phishing malware CVE-2026-1234 185.10.20.30",
+    "source": "CISA",
+    "category": "Cyber",
+    "region": "India",
+    "severity": 5,
+    "risk": 17.0,
+    "escalate": true,
+    "mitre": [
+      "T1566 Phishing",
+      "T1486 Data Encrypted for Impact",
+      "T1204 User Execution"
+    ],
+    "iocs": [
+      "185.10.20.30",
+      "CVE-2026-1234"
+    ],
+    "action": "Validate with second source; notify regional security lead; check travelers/employees in area; update situational board."
+  },
+  {
+    "title": "Earthquake 5.8 reported in Japan, travel advisory issued",
+    "summary": "earthquake Japan airport travel delays",
+    "source": "USGS",
+    "category": "Crisis",
+    "region": "Japan",
+    "severity": 5,
+    "risk": 17.0,
+    "escalate": true,
+    "mitre": [],
+    "iocs": [],
+    "action": "Validate with second source; notify regional security lead; check travelers/employees in area; update situational board."
+  },
+  {
+    "title": "Geopolitical tensions rise, election security alert",
+    "summary": "election attack warning",
+    "source": "Al Jazeera",
+    "category": "Geopolitical",
+    "region": "Global",
+    "severity": 5,
+    "risk": 17.0,
+    "escalate": true,
+    "mitre": [],
+    "iocs": [],
+    "action": "Validate with second source; notify regional security lead; check travelers/employees in area; update situational board."
+  },
+  {
+    "title": "Protest disrupts transport in Philippines capital",
+    "summary": "protest Philippines travel disruption",
+    "source": "BBC World",
+    "category": "Physical",
+    "region": "Philippines",
+    "severity": 4,
+    "risk": 13.6,
+    "escalate": true,
+    "mitre": [],
+    "iocs": [],
+    "action": "Validate with second source; notify regional security lead; check travelers/employees in area; update situational board."
+  }
+]

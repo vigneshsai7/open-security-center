@@ -1,12 +1,15 @@
 """Open Security Center (OSC) - global security intelligence engine."""
-import argparse,json,re,time,urllib.request,xml.etree.ElementTree as ET
+import argparse,json,os,re,time,urllib.request,xml.etree.ElementTree as ET
 from collections import Counter
 FEEDS=[("BBC World","https://feeds.bbci.co.uk/news/world/rss.xml"),("Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml"),("CISA","https://www.cisa.gov/cybersecurity-advisories/all.xml"),("USGS","https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.atom")]
-CAT={"ransomware":"Cyber","phishing":"Cyber","malware":"Cyber","vulnerability":"Cyber","breach":"Cyber","earthquake":"Crisis","flood":"Crisis","fire":"Crisis","protest":"Physical","war":"Geopolitical","attack":"Geopolitical","election":"Geopolitical","ransomware":"Cyber","phishing":"Cyber","malware":"Cyber","vulnerability":"Cyber","breach":"Cyber","travel":"Travel","airport":"Travel","flight":"Travel"}
+CAT={"earthquake":"Crisis","flood":"Crisis","fire":"Crisis","protest":"Physical","war":"Geopolitical","attack":"Geopolitical","election":"Geopolitical","ransomware":"Cyber","phishing":"Cyber","malware":"Cyber","vulnerability":"Cyber","breach":"Cyber","travel":"Travel","airport":"Travel","flight":"Travel"}
 REGION={"india":"India","chennai":"India","china":"China","russia":"Russia","ukraine":"Europe","israel":"Middle East","gaza":"Middle East","iran":"Middle East","japan":"Japan","philippines":"Philippines","united states":"USA","america":"USA","pakistan":"Pakistan","bangladesh":"Bangladesh"}
 MITRE={"phishing":"T1566 Phishing","ransomware":"T1486 Data Encrypted for Impact","malware":"T1204 User Execution","brute force":"T1110 Brute Force","credential":"T1078 Valid Accounts"}
 def classify(text):
- t=text.lower(); return next((v for k,v in CAT.items() if k in t),"Geopolitical"),next((v for k,v in REGION.items() if k in t),"Global")
+ t=text.lower()
+ cat=next((v for k,v in CAT.items() if re.search(r"\b"+re.escape(k)+r"\b",t)),"Geopolitical")
+ reg=next((v for k,v in REGION.items() if re.search(r"\b"+re.escape(k)+r"\b",t)),"Global")
+ return cat,reg
 def extract_iocs(text):
  return sorted(set(re.findall(r"CVE-\d{4}-\d+|\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[a-fA-F0-9]{64}\b",text,re.I)))
 def enrich(e):
@@ -37,7 +40,7 @@ def make_brief(events):
  L+=["## Shift Handover","Unresolved escalations above require follow-up next shift. Confirm traveler status and stakeholder notification before handover.",""]
  return "\n".join(L),ev
 def run(events,out="reports/brief.md"):
- txt,ev=make_brief(events); open(out,"w").write(txt)
+ txt,ev=make_brief(events); os.makedirs(os.path.dirname(out) or ".",exist_ok=True); os.makedirs("data",exist_ok=True); open(out,"w").write(txt)
  json.dump(ev,open("data/live_events.json","w"),indent=2)
  json.dump([e for e in ev if e["escalate"]],open("reports/alerts.json","w"),indent=2)
  print(f"[OSC] {len(ev)} events, {sum(e['escalate'] for e in ev)} escalations -> {out}"); return ev
