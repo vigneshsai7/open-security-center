@@ -1,11 +1,4 @@
 # Open Security Center (OSC)
-![OSC Dashboard](assets/dashboard.webp)
-**Open-source global security intelligence center: monitor, assess, brief, escalate — in real time.**
-
-[![CI](https://github.com/vigneshsai7/open-security-center/actions/workflows/ci.yml/badge.svg)](https://github.com/vigneshsai7/open-security-center/actions)
-![Python](https://img.shields.io/badge/Python-3.10+-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Status](https://img.shields.io/badge/Status-Working-brightgreen)
-
-**Live demo:** https://vigneshsai7.github.io/open-security-center/
 
 ## Why OSC
 Built to mirror a Joint Security Intelligence Center (JSIC) workflow for corporate security teams:
